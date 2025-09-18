@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Surpresa para Ana 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #fce4ec, #e1bee7);
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+    }
+
+    h1, p {
+      text-align: center;
+      color: #4a148c;
+    }
+
+    button {
+      margin: 10px;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      background-color: #ba68c8;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #9c27b0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Corações caindo */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh);
+      }
+    }
+
+    #card {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 500px;
+      text-align: center;
+      box-shadow: 0px 4px 15px rgba(0,0,0,0.2);
+      color: #333;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <!-- Tela inicial -->
+  <div id="startScreen">
+    <h1>Ana, hoje é seu aniversário de 21 anos 🎉</h1>
+    <p>Preparei uma surpresa especial pra você...</p>
+    <button onclick="startGame()">Clique para começar</button>
+  </div>
+
+  <!-- Pergunta troll -->
+  <div id="trollScreen" class="hidden">
+    <h1>Você está pronta para a surpresa?</h1>
+    <button id="yesBtn" onclick="runAway(this)">Sim</button>
+    <button id="noBtn" onclick="runAway(this)">Não</button>
+    <button id="realBtn" class="hidden" onclick="showSurprise()">Ok, chega de trollar 👉</button>
+  </div>
+
+  <!-- Surpresa desbloqueada -->
+  <div id="surpriseScreen" class="hidden">
+    <h1>Escolha um presente 🎁</h1>
+    <button onclick="openMusic()">🎶 Música</button>
+    <button onclick="openLetter()">💌 Carta</button>
+    <button onclick="openPhotos()">📸 Fotos</button>
+  </div>
+
+  <!-- Carta -->
+  <div id="cardScreen" class="hidden">
+    <div id="card">
+      <h2>💌 Carta para você</h2>
+      <p>
+        <!-- ✍️ ESCREVA SUA CARTA AQUI ✍️ -->
+        Ana, parabéns pelos seus 21 anos!  
+        (Aqui você coloca a mensagem que quiser ❤️)  
+      </p>
+      <button onclick="backToSurprise()">Voltar</button>
+    </div>
+  </div>
+
+  <script>
+    function startGame() {
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("trollScreen").classList.remove("hidden");
+
+      // Mostra o botão verdadeiro depois de 10s
+      setTimeout(() => {
+        document.getElementById("realBtn").classList.remove("hidden");
+      }, 10000);
+    }
+
+    function runAway(button) {
+      const x = Math.random() * (window.innerWidth - button.offsetWidth);
+      const y = Math.random() * (window.innerHeight - button.offsetHeight);
+      button.style.position = "absolute";
+      button.style.left = `${x}px`;
+      button.style.top = `${y}px`;
+    }
+
+    function showSurprise() {
+      document.getElementById("trollScreen").classList.add("hidden");
+      document.getElementById("surpriseScreen").classList.remove("hidden");
+    }
+
+    function openMusic() {
+      window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank"); 
+      // 👉 Troque esse link pelo da música que você quiser
+    }
+
+    function openLetter() {
+      document.getElementById("surpriseScreen").classList.add("hidden");
+      document.getElementById("cardScreen").classList.remove("hidden");
+    }
+
+    function openPhotos() {
+      window.open("https://drive.google.com/", "_blank"); 
+      // 👉 Troque esse link por um álbum de fotos (Google Drive, etc.)
+    }
+
+    function backToSurprise() {
+      document.getElementById("cardScreen").classList.add("hidden");
+      document.getElementById("surpriseScreen").classList.remove("hidden");
+    }
+
+    // Geração de corações caindo
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.animationDuration = 3 + Math.random() * 5 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }, 500);
+  </script>
+</body>
+</html>
